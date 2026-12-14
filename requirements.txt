@@ -1,0 +1,9 @@
+kagglehub
+pillow
+pandas
+matplotlib
+numpy
+scikit-learn
+joblib
+tensorflow
+notebook

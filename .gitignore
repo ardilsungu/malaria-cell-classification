@@ -1,0 +1,19 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.vscode/
+
+# Local data and credentials
+/data/
+/.kaggle/
+/kaggle.json
+/.env
+
+# Generated experiment artifacts
+/*.csv
+/*.png
+/*.zip
+/*.keras
+/*.joblib
