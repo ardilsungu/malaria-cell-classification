@@ -1,6 +1,8 @@
 # Malaria Cell Image Classification
 
-Can dropout improve a small convolutional neural network's ability to classify red blood cell images from patients it did not see during training? This Introduction to Deep Learning course project compares logistic regression with two CNNs trained on 27,558 cropped blood cell images. Each image is classified as `Parasitized` or `Uninfected`.
+Can dropout help a small convolutional neural network classify red blood cell images from previously unseen patients? This project compares logistic regression with two CNNs. Each model predicts whether a single cell is `Parasitized` or `Uninfected`.
+
+The dataset contains 27,558 cell images from 201 patients. The models trained on 19,349 images. Another 4,308 images were used for validation and 3,901 for testing. Each patient contributed cells to exactly one split.
 
 [Open the GitHub notebook in Google Colab](https://colab.research.google.com/github/ardilsungu/malaria-cell-classification/blob/main/malaria_projesi.ipynb) · [Read the final report](REPORT.md)
 
@@ -20,15 +22,24 @@ The dropout CNN was selected by validation F1 before test evaluation. On the tes
 
 ## Run the notebook
 
-1. Open [`malaria_projesi.ipynb`](malaria_projesi.ipynb) in Google Colab. Enable a GPU for faster CNN training.
+1. [Open the notebook in Colab](https://colab.research.google.com/github/ardilsungu/malaria-cell-classification/blob/main/malaria_projesi.ipynb). Enable a GPU for faster CNN training.
 2. Run the cells in order. The notebook downloads the images with KaggleHub, fetches the patient mapping files from the U.S. National Library of Medicine and builds `splits.csv`.
 3. Train the three models, compare validation scores, then run the test and error-analysis sections. The two backup cells download ZIP archives from the Colab session.
 
-For a local Jupyter session, install `requirements.txt` with `python -m pip install -r requirements.txt`, then run `python -m notebook` from the repository directory. Skip the two optional ZIP backup cells locally because they use Colab's download API. The published scores and figures come from the recorded Colab run. Reruns can differ with the software versions and hardware available.
+### Local Jupyter
+
+Run these commands in a virtual environment from the repository directory.
+
+```bash
+python -m pip install -r requirements.txt
+python -m notebook malaria_projesi.ipynb
+```
+
+Run all cells in order. The notebook saves both ZIP archives in the working directory. The final archive includes the trained models, training histories, split assignments, predictions and plots. The published scores and figures describe the recorded Colab run. Software versions and hardware can affect the results of a new run.
 
 ## Data and scope
 
-The patient identifier is used to group cells during splitting. Each patient belongs to one of the training, validation or test sets. The notebook also checks exact image hashes across splits. The task is cell-level classification in a single dataset.
+The [notebook](malaria_projesi.ipynb) checks that patient IDs and exact image hashes never cross splits. The scores measure cell-level classification on one dataset.
 
 - [Kaggle dataset](https://www.kaggle.com/datasets/iarunava/cell-images-for-detecting-malaria)
 - [NLM image collection and patient mapping files](https://data.lhncbc.nlm.nih.gov/public/Malaria/index.html)

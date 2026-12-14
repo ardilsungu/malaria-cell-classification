@@ -44,9 +44,13 @@ Both classes are predicted using a fixed threshold of 0.5. I used the positive-c
 | CNN without dropout | 0.9566 | 0.9672 | 0.9538 | 0.9604 |
 | CNN with dropout | **0.9591** | **0.9693** | **0.9563** | **0.9628** |
 
-Logistic regression detected about one in ten parasitized validation cells in its final epoch. Both CNNs detected over 95%. The CNN without dropout reached its lowest validation loss at epoch 8 (0.1428) and stopped after epoch 11. Its training loss continued falling after epoch 8 while its validation loss increased, which suggests some late overfitting. The dropout CNN reached its lowest validation loss at epoch 15 (0.1339), the last epoch in the training budget. Its validation F1 was higher by 0.0024, so I selected it for detailed test error analysis.
+Logistic regression detected about one in ten parasitized validation cells in its final epoch. Both CNNs detected over 95%. The CNN without dropout reached its lowest validation loss at epoch 8 (0.1428) and stopped after epoch 11. Its training loss continued falling after epoch 8 while its validation loss stayed above the epoch 8 minimum, suggesting some late overfitting. The dropout CNN reached its lowest validation loss at epoch 15 (0.1339). I selected it for detailed test error analysis because it had the higher validation F1 (0.9628 versus 0.9604).
 
-![Training and validation accuracy and loss for the two CNNs](figures/cnn-learning-curves.png)
+![Validation loss and accuracy for both CNNs by epoch](figures/cnn-validation-comparison.png)
+
+The dropout CNN reached the end of its training budget while validation loss was still decreasing. Its training and validation curves are shown below. Dropout was active during training and disabled during validation, which helps explain why validation accuracy could exceed training accuracy.
+
+![Training and validation loss and accuracy for the CNN with dropout](figures/cnn-learning-curves.png)
 
 ## 5. Final test results and errors
 
@@ -56,7 +60,7 @@ Logistic regression detected about one in ten parasitized validation cells in it
 | CNN without dropout | 0.9369 | 0.9336 | 0.9384 | 0.9360 |
 | CNN with dropout | **0.9444** | **0.9478** | **0.9384** | **0.9431** |
 
-The dropout CNN correctly classified 3,684 of 3,901 test cells. Its F1 exceeded that of the CNN without dropout by 0.0071. Both CNNs detected 1,799 of 1,917 parasitized cells. Dropout reduced false positives from 128 to 99 while false negatives remained at 118. This accounts for the increase in precision and unchanged recall.
+The dropout CNN correctly classified 3,684 of 3,901 test cells. Its F1 exceeded that of the CNN without dropout by 0.0071. Both CNNs detected 1,799 of 1,917 parasitized cells. The dropout CNN made 99 false positive predictions, compared with 128 for the other CNN. Both missed 118 parasitized cells. This accounts for the increase in precision and unchanged recall.
 
 | Actual class | Predicted Uninfected | Predicted Parasitized |
 | --- | ---: | ---: |
